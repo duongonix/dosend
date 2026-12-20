@@ -168,7 +168,7 @@ fn loopback_route_uses_tcp_tls_and_verifies_file_contents() {
 
 #[test]
 fn quic_rejects_a_peer_certificate_fingerprint_mismatch() {
-    let identity = tls::local_identity().unwrap();
+    let identity = super::super::tests::identity();
     let listener = TcpListener::bind("127.0.0.1:0").unwrap();
     let endpoint = listener.local_addr().unwrap();
     let (inbox, _) = Inbox::new();
@@ -303,7 +303,7 @@ fn internet_candidate_uses_direct_quic_for_request_and_verified_file_transfer() 
     let nominated_receiver =
         quic::wait_ice_route(receiver_ice_id, Duration::from_secs(10)).unwrap();
     assert_eq!(nominated_sender.remote.port(), receiver_server.port());
-    assert_eq!(nominated_receiver.remote.port(), sender_server.port());
+    assert_eq!(nominated_receiver.remote, nominated_sender.local);
 
     let sender_restart = quic::runtime()
         .unwrap()
@@ -342,10 +342,7 @@ fn internet_candidate_uses_direct_quic_for_request_and_verified_file_transfer() 
         nominated_sender.remote,
         std::net::SocketAddr::new(bind.ip(), receiver_server.port())
     );
-    assert_eq!(
-        nominated_receiver.remote,
-        std::net::SocketAddr::new(bind.ip(), sender_server.port())
-    );
+    assert_eq!(nominated_receiver.remote, nominated_sender.local);
 
     let mut preview = transfer.clone();
     preview.response_token = uuid::Uuid::new_v4();

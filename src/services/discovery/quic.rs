@@ -524,6 +524,7 @@ fn endpoint_for_sender(sender_id: Uuid, target: SocketAddr) -> io::Result<Endpoi
         IpAddr::V4(_) => SocketAddr::from(([0, 0, 0, 0], 0)),
         IpAddr::V6(_) => SocketAddr::from(([0, 0, 0, 0, 0, 0, 0, 0], 0)),
     };
+    let _runtime = runtime()?.enter();
     Endpoint::client(bind_address)
 }
 
