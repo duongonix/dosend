@@ -1,0 +1,24 @@
+{
+  "$schema": "https://developers.cloudflare.com/workers/wrangler/config-schema.json",
+  "name": "dosend-signaling",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-12-11",
+  "workers_dev": true,
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "dosend-state",
+      "database_id": "8de2a4f9-d1bb-49c1-b029-9cffb6107bc0",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      { "name": "STATE", "class_name": "SignalingState" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1-sqlite", "new_sqlite_classes": ["SignalingState"] }
+  ]
+}

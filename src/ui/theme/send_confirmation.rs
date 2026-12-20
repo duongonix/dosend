@@ -1,0 +1,34 @@
+//! Desktop confirmation tokens, measured from send-files-flow.png.
+pub const WIDTH: f32 = 460.0;
+pub const RADIUS: f32 = 28.0;
+pub const PADDING: f32 = 22.0;
+pub const HEADER_HEIGHT: f32 = 48.0;
+pub const ROW_HEIGHT: f32 = 44.0;
+pub const VISIBLE_FILES: usize = 5;
+pub const DEVICE_HEIGHT: f32 = 56.0;
+pub const DEVICE_GAP: f32 = 8.0;
+pub const MAX_DEVICES_HEIGHT: f32 = 280.0;
+pub const BUTTON_HEIGHT: f32 = 46.0;
+
+pub const BACKGROUND: u32 = 0x191919;
+pub const BORDER: u32 = 0x191919;
+pub const TEXT: u32 = 0xF5F5EF;
+pub const SECONDARY: u32 = 0xC5C5C5;
+pub const MUTED: u32 = 0x929292;
+pub const GROUP: u32 = 0x1D1D1D;
+pub const ROW_SEPARATOR: u32 = 0x1D1D1D;
+pub const DIVIDER: u32 = 0x191919;
+pub const SELECTED: u32 = 0xD1FF45;
+pub const SELECTED_BORDER: u32 = 0xD1FF45;
+pub const HOVER: u32 = 0x232323;
+pub const HOVER_BORDER: u32 = 0x232323;
+pub const SELECTED_HOVER: u32 = 0xDDFF73;
+pub const SECONDARY_BUTTON: u32 = 0x252525;
+pub const SECONDARY_BORDER: u32 = 0x252525;
+pub const BUTTON_HOVER: u32 = 0xDDFF73;
+pub const BUTTON_PRESSED: u32 = 0xB8E62F;
+pub const ACCENT: u32 = 0xD1FF45;
+pub const SIZE_TEXT: u32 = 0xC5C5C5;
+pub const REMOVE_HOVER: u32 = 0x3D2020;
+pub const DISABLED: u32 = 0x252525;
+pub const DISABLED_TEXT: u32 = 0x666666;

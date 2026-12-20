@@ -1,0 +1,17 @@
+.nsh/
+target/
+.tmp/
+node_modules/
+
+# Never publish local credentials or signing material.
+dosend.json
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+.wrangler/
+**/.wrangler/

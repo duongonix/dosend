@@ -1,0 +1,564 @@
+transfer_screen:
+  resume_all: Resume
+  sending_one: Sending 1 file
+  transferring: Transferring…
+  paused: Paused
+  verifying: Verifying…
+  reconnecting: Reconnecting…
+  connection_lost: "Connection lost. No available connection methods remain."
+  completed: Completed
+  failed: Failed
+  cancelled: Cancelled
+  title: File Transfer
+  sending: Sending Files
+  receiving: Receiving Files
+  sending_count: Sending %{count} files
+  receiving_files: Receiving files
+  preparing: Preparing transfer…
+  files: Files (%{count})
+  queued: Queued
+  pause_all: Pause
+  cancel_session: Cancel transfer
+  stop_all: Stop
+  speed_unknown: — B/s
+request:
+  waiting_button: Waiting…
+  accept: Accept
+  accept_unavailable: Finish the current transfer or pending request before accepting this one.
+  accept_retry: Could not process the request right now. Please try again.
+  accept_expired: This request has expired. Ask the sender to send it again.
+  accept_cancelled: This request is no longer available.
+  accept_failed: Could not accept the request. Check the receive folder and try again.
+  rejected: The recipient cancelled the request. You can send again.
+  sending_title: Send files
+  receiving_title: Receive files
+  accepted_peer: "Accepted · %{device}"
+  transfer_unavailable: The request is accepted. File-content transfer is not available yet.
+  outgoing_title: Send request
+  to_device: "To %{device}"
+  receive_ready: Ready for send requests
+  receive_hint: Keep Dosend open and visible on the network. Incoming requests appear automatically on any screen.
+  incoming_title: Incoming send request
+  incoming_from: "%{device} · %{platform}"
+  notification: "%{device} wants to send %{count} items."
+  summary: "%{count} items · %{size}"
+  more_items: "And %{count} more items"
+  metadata_only: Only the request is sent. File contents are not transferred yet.
+  dismiss: Dismiss
+  sending: Sending request…
+  waiting: Waiting for recipient
+  ack_detail: The recipient registered your request. This does not mean it was accepted. File transfer is not available yet.
+  failed: Could not send request
+  expired: Request expired
+  expired_detail: The request expired after 60 seconds. No files were transferred.
+  cancelled: Stopped waiting
+  stop_waiting: Stop waiting
+  retry: Retry request
+  local_unavailable: The local network identity is not ready.
+  invalid_metadata: Check the selected items. Some metadata is invalid or exceeds the request limit.
+  error_timeout: The device did not respond in time.
+  error_unreachable: Could not reach this device. Check the connection and firewall.
+  error_certificate: The device certificate changed. Refresh and verify the device again.
+  error_busy: The recipient is busy. Try again shortly.
+  error_version: The recipient does not support this request protocol.
+  error_transport: The selected transfer transport is unavailable on this device or peer.
+  error_recipient: The recipient identity did not match.
+  error_policy: The recipient is not allowing requests.
+  error_storage: This item or destination storage is not supported.
+  error_integrity: The file did not pass integrity verification.
+  error_source: The selected file changed or can no longer be read.
+  error_transfer: Transfer failed. Check the connection, storage space, and selected files.
+  error_invalid: The device returned an invalid request response.
+  error_request_rejected: The recipient rejected the request because its metadata is invalid.
+  error_clock: The recipient rejected the request timestamp. Synchronize the date and time on both devices, including seconds.
+  error_metadata_format: The recipient could not read the request format. Update Dosend on both devices.
+  error_pin_unsupported: The recipient cannot verify a PIN for this connection. Update Dosend on both devices.
+  pin_required_title: PIN required
+  pin_required_description: The recipient requires a PIN to receive files. Enter it below to continue.
+  verify_pin: Verify PIN
+  pin_entry: Enter six-digit PIN
+  pin_rate_limited: Too many incorrect attempts. Wait a while before trying again.
+app:
+  tagline: Secure file sharing
+nav:
+  navigation: Navigation
+  home: Home
+  transfers: Transfers
+  history: History
+  devices: Devices
+  settings: Settings
+device:
+  this_device: This device
+  simulated_status: Preview status
+  nearby: Nearby devices
+  status:
+    online: Online
+    verifying: Checking connection…
+    offline: Offline
+    incompatible: Incompatible version
+    conflict: Device identity changed
+  connection:
+    local_network: Local network
+    internet: Internet P2P
+    wifi_direct: Wi-Fi Direct
+    ethernet: Ethernet
+    hotspot: Hotspot
+    usb_network: USB network
+common:
+  back: Back
+  close: Close
+  cancel: Cancel
+  done: Done
+  preview_data: Preview data
+  view_all: View all
+  refresh_devices: Refresh device list
+  continue: Continue
+  connect: Connect
+  save: Save
+  select: Select
+  confirm: Confirm
+  working: Working…
+  clear: Clear
+  unknown_device: Unknown device
+  connection:
+    local_network: Local network
+  close_dialog: Close dialog
+  more_options: More options
+home:
+  headline: "Share files quickly and securely on the same network"
+  description: "Transfer files between computers, phones and other devices without Internet, at high speed."
+  send_files: Send files
+  send_hint: Choose files or drag and drop here
+  receive_files: Receive files
+  receive_hint: Receive files from another device
+  scan_qr: Scan QR code
+  scan_qr_hint: Connect to another device quickly
+  connect: Connect
+  connect_hint: Choose a QR image to connect
+  qr_code: QR code
+  qr_hint: Show and save your QR code
+  shortcuts:
+    devices: Devices
+    qr_code: QR code
+    scan_qr: Scan QR
+    history: History
+    settings: Settings
+  network_banner:
+    eyebrow: ON THE SAME NETWORK
+    label: Advertisement
+    slide_one: Advertisements
+    slide_two: Can be placed
+    slide_three: Here
+    title: Your devices, connected
+    description: Open Devices to see who is online before sending.
+  advertisement:
+    label: Donate
+    title: Dosend Pro
+    description: Support me to help Dosend get better every day.
+    learn_more: Learn more
+    close: Dismiss advertisement
+    feature_speed: High speed
+    feature_security: Advanced security
+    feature_limitless: Unlimited transfers
+    preview_title: Support Dosend
+    preview_description: Your support helps me keep improving Dosend.
+    preview_notice: Donations are not connected yet.
+transfers:
+  active: Active transfers
+  description: Track transfers in this preview.
+  preview_note: Transfer activity shown here is sample data.
+  empty_title: No active transfers
+  empty_hint: File transfers will appear here.
+  recovery_title: Interrupted transfers
+  recovery_hint: Resume a transfer from its last verified checkpoint.
+  item_count: "%{count} items"
+  resume: Resume
+  discard: Remove
+filter:
+  all: All
+  sending: Sending
+  receiving: Receiving
+  sent: Sent
+  received: Received
+  failed: Failed
+history:
+  empty_title: No transfer history
+  empty_hint: Send or receive a file to get started.
+  recent_complete: Recently completed
+  search: Search history
+  clear: Clear history
+  title: Transfer history
+  description: Search and filter previous transfers.
+  no_match: No matching history
+  no_match_hint: Sent and received files will appear here.
+  completed: Completed
+  failed: Failed
+  cancelled: Cancelled
+  disconnected: Connection lost
+  sent_to: Sent to %{peer}
+  received_from: Received from %{peer}
+  today_at: Today, %{time}
+  yesterday_at: Yesterday, %{time}
+  date_at: "%{date} · %{time}"
+devices:
+  updating_preview: Updating preview data
+  nearby_count: Nearby devices (%{count})
+  qr_connected_count: Devices connected by QR (%{count})
+  no_qr_connected: No devices connected by QR yet.
+  tab_recent: Recent
+  tab_connected: Connected
+  tab_favorites: Favorites
+  tab_friends: Friends
+  favorite_count: Favorites (%{count})
+  friend_count: Friends (%{count})
+  no_friends: No internet friends yet
+  no_friends_hint: Add a device with its public Device ID or scan its pairing QR code.
+  add_friend: Add device
+  add_friend_hint: Send a friend request using a public Device ID. Both devices must accept before Internet P2P is available.
+  friend_id_placeholder: Public Device ID · XXXX-XXXX
+  friend_request_send: Send request
+  friend_show_qr: Show my QR
+  friend_request_sent: Friend request sent.
+  friend_request_pending: This device already sent you a request. Accept or decline it in the incoming list below.
+  friend_id_invalid: Enter a valid Device ID in XXXX-XXXX format.
+  friend_qr_title: Device pairing QR
+  friend_qr_hint: Choose this device's QR image in Dosend on another device.
+  my_device_id: My Device ID · %{device_id}
+  copy_device_id: Copy Device ID
+  show_device_qr: Show my QR
+  friend_device_id: Device ID · %{device_id}
+  incoming_friend_requests: Incoming friend requests
+  friend_request_toast: "%{name} wants to add you as a friend. Click to review."
+  friend_request_accepted: Friend request accepted.
+  friend_request_declined: Friend request declined.
+  friend_request_timeout: No response arrived in time. The list is refreshing; check its status before trying again.
+  friend_removed: Friend removed.
+  friend_blocked: Device blocked.
+  accepting_friend_request: Accepting…
+  declining_friend_request: Declining…
+  remove_friend: Remove friend
+  block_device: Block device
+  no_connected_hint: Devices verified by scanning a QR code appear here.
+  no_favorites: No favorite devices yet.
+  no_favorites_hint: Mark a device as favorite in its details to find it here.
+  add_favorite: Add to favorites
+  remove_favorite: Remove from favorites
+  description: Devices shown in this preview.
+  manual_connect: Connect manually
+  nearby: Nearby devices
+  trusted: Trusted devices
+  no_trusted_devices: No devices have been paired yet.
+  options: Device options
+  send_to: Send to %{device}
+  unknown_name: Device
+  device_details: Device details
+  device_details_hint: This peer is unpaired. Verify its fingerprint before future pairing.
+settings:
+  description: Customize your Dosend experience.
+  language: Language
+  english: English
+  vietnamese: Tiếng Việt
+  general: General
+  network_presence: Network visibility
+  network_presence_hint: Let other devices find you on the local network.
+  notifications: Notifications
+  notifications_hint: Show a notification when a transfer arrives.
+  file_transfer: File transfer
+  ask_before_receiving: Ask before receiving
+  ask_before_receiving_hint: Confirm before saving incoming files.
+  receive: Receive
+  quick_save: Quick Save
+  quick_save_hint: Automatically accept and save incoming files.
+  quick_save_favorites: Quick Save for Favorites
+  quick_save_favorites_hint: Automatically receive files from verified favorite devices.
+  quick_save_confirm: Compatible devices on your local network may send files without manual confirmation.
+  quick_save_favorites_confirm: Verified favorite devices may send files without manual confirmation.
+  quick_save_security_note: Requests still pass identity, PIN, metadata, destination, and resource checks.
+  enable: Enable
+  require_pin: Require PIN
+  require_pin_hint: Ask the sender for your PIN before authorizing a transfer.
+  pin_setup_title: Set up a PIN
+  pin_setup_description: Choose a six-digit PIN required before incoming transfers can be accepted.
+  pin_change_title: Change PIN
+  pin_change_description: Verify your current PIN, then enter a new six-digit PIN.
+  pin_disable_title: Disable PIN
+  pin_disable_description: Enter your current PIN to turn off PIN protection.
+  pin_current: Current PIN
+  pin_new: New six-digit PIN
+  pin_confirm: Confirm PIN
+  pin_invalid: Enter exactly six digits.
+  pin_mismatch: The PIN entries do not match.
+  pin_wrong: The current PIN is incorrect or temporarily locked.
+  pin_storage_error: The PIN could not be saved. Try again.
+  pin_verifier_missing: PIN protection was turned off because its saved verifier is missing or invalid. Set a new PIN to enable it again.
+  session_storage_unavailable: Transfer recovery storage could not be initialized. Restart Dosend and check local storage access.
+  disable_pin: Disable PIN
+  change_pin: Change PIN
+  save_to_folder: Save to folder
+  default_receive_folder: Default Dosend folder
+  custom_receive_folder: Custom Android folder
+  choose_folder: Choose folder
+  choose_receive_folder: Choose a folder for received files
+  folder_picker_failed: The folder picker could not be opened.
+  folder_not_available: Dosend cannot write to that folder.
+  save_failed: The setting could not be saved. Your previous value is still active.
+  auto_finish: Auto Finish
+  auto_finish_hint: Return to Home shortly after a receive completes successfully.
+  receive_history: Save to history
+  receive_history_hint: Store completed and failed incoming transfers in History.
+  send: Send
+  send_history: Save to history
+  send_history_hint: Store completed and failed outgoing transfers in History.
+  network: Network
+  transport_preference: Transfer transport
+  transport_preference_hint: Automatic uses QUIC when both devices support it and falls back to TCP/TLS.
+  wifi_direct: Wi-Fi Direct discovery
+  wifi_direct_hint: Off by default to avoid Wi-Fi adapter conflicts. Enable only when you need Wi-Fi Direct; the network service restarts when changed.
+  transport_automatic: Automatic
+  transport_tcp_tls: TCP/TLS only
+  transport_quic: QUIC only
+  network_status: Network service
+  network_running: Running
+  network_working: Working…
+  network_stopped: Stopped
+  network_error: Failed
+  network_failure_detail: "Network service failed: %{error}"
+  network_permission_required: Dosend needs local network access to discover devices and transfer files. Enable it in Android settings.
+  network_permission_error: Could not check Android local network permission.
+  network_permission_title: Local network access
+  network_permission_hint: Allow Dosend to discover nearby devices and transfer files on your local network.
+  request_network_permission: Request access
+  cloudflare_authenticating: Connecting to Dosend signaling…
+  cloudflare_registered: Device registered · %{device_id}
+  cloudflare_device_id: Public Device ID · %{device_id}
+  cloudflare_registration_error: "Signaling registration failed: %{error}"
+  cloudflare_identity_conflict: This device identity is already registered with another cryptographic key.
+  cloudflare_identity_proof_failed: Dosend could not verify this device's identity proof.
+  cloudflare_incoming_request_pending: This device already sent you a friend request. Open Devices to accept or decline it.
+  cloudflare_transport_connection: "Could not connect securely to Dosend signaling. Check DNS, VPN, proxy, firewall, and system date/time."
+  cloudflare_transport_timeout: "The signaling connection timed out. Check the internet connection and try again."
+  cloudflare_transport_response: "The connection to Dosend signaling was interrupted while reading its response."
+  cloudflare_transport_request: "Dosend could not send the signaling request."
+  cloudflare_stopped: Dosend signaling is stopped
+  network_mdns_unavailable: Local network discovery could not start
+  network_endpoint_unavailable: The local transfer endpoint could not start
+  network_changed: Network changed; restart the service
+  restart_server: Restart
+  stop_server: Stop
+  start_server: Start
+  active_transfer_title: Active transfers are running
+  active_transfer_description: Stopping or restarting the network service will interrupt these transfers.
+  active_transfer_warning: Confirming will cancel the active transfers and close their network sessions safely.
+  confirm_restart: Confirm Restart
+  confirm_stop: Confirm Stop
+  this_pc: This PC · Windows 11
+  version_preview: Version 0.1.0 · Preview build
+  local_device: Local device
+  local_device_name: Device name
+  device_name_invalid: Enter a valid device name.
+  local_endpoint: "%{endpoint} · port %{port}"
+  local_endpoint_unavailable: Local endpoint unavailable
+  visibility_on: Visible to nearby Dosend devices
+  visibility_off: Hidden from nearby Dosend devices
+transfer:
+  pause: Pause
+  resume: Resume
+  cancel: Cancel transfer
+  none_active: No active transfers
+  paused: Paused
+  sending_to: Sending to %{peer}…
+  receiving_from: Receiving from %{peer}…
+  sending_to_short: Sending to
+  receiving_from_short: Receiving from
+  file_count: "%{count} files"
+  remaining_seconds: "%{seconds}s left"
+  progress_remaining: "%{percent}% · %{remaining}"
+  speed_remaining: "%{speed} · %{remaining}"
+progress:
+  paused_simulated: Paused · simulated
+  sending_to_simulated: Sending to %{recipient} · simulated
+  completed_simulated: Completed · simulated
+  cancelled_simulated: Cancelled · simulated
+  transfer: Transfer
+  all_items_processed: All selected items are processed.
+  item_of: "%{size} · item %{current} of %{total}"
+  complete_title: Transfer complete · simulated
+  cancelled_title: Transfer cancelled · simulated
+  sending_files: Sending files
+  sending_to: Sending to %{recipient}
+  files_total: "%{count} files · %{total}"
+  simulation_notice: Progress is simulated. No files are transmitted.
+  paused: Paused
+  completed: Completed
+  cancelled: Cancelled
+  sending: Sending
+  file_of: File %{current} of %{total}
+  size_simulated: "%{moved} / %{total} · simulated"
+  size_unavailable_simulated: Size unavailable · simulated
+  queue_count: Queue (%{count})
+  no_remaining_items: No remaining items.
+  pending_item: "%{size} · Pending"
+send:
+  content_title: Send Files
+  choose_prompt: Choose what you want to share.
+  files: Files
+  any_file_type: Any file type
+  folders: Folders
+  entire_folders: Entire folders
+  photos_videos: Photos & Videos
+  media_types: Media files (JPG, MP4…)
+  text_clipboard: Text & Clipboard
+  text_links_notes: Text, links and notes
+  drop_zone_label: Choose files or drop files here
+  drop_to_add: Drop files to add
+  drag_drop_here: Drag & drop files here
+  or_click_to_select: or click to select files
+  reading_details: Reading selected item details…
+  selected_files: Selected Files
+  selected_items: Selected Items
+  selected_summary: "%{count} selected files · %{size}"
+  add_more: Add more
+  add_more_files: Add more files
+  no_items_yet: No items selected yet
+  remove_item: Remove item
+  preparing_files: Preparing files…
+  send_one_file: Send 1 file
+  send_many_files: Send %{count} files
+  enter_text_first: Enter some text before continuing.
+  picker_failed: The native file picker could not be opened.
+  empty_folder: The selected folder contains no files to send.
+  folder_read_failed: Could not read the folder. Try selecting another folder.
+  some_items_failed: Some items could not be read. Remove them or choose them again.
+  duplicates_skipped: Items already selected were skipped.
+  drop_local_only: Drop local files or folders to add them.
+  non_local_dropped_skipped: Some dropped items were not local files and were skipped.
+  drop_files_to_send: Drop files to send
+  select_items_and_device: Select readable items and an available device before sending.
+  send: Send
+  p2p: Send P2P
+  p2p_select_items_device: Select files and a device to enable P2P sending.
+  p2p_receiver_unavailable: The selected device is not available for Internet P2P.
+  p2p_server_disabled: The network server must be running for Internet P2P.
+  p2p_busy: Finish the current action before starting another P2P transfer.
+  p2p_sending_request: Sending the P2P request…
+  p2p_waiting_receiver: Waiting for the recipient to respond…
+  p2p_waiting_pin: Waiting for PIN verification…
+  p2p_cleanup_pending: Clearing previous P2P requests before sending…
+  p2p_signaling_unavailable: P2P is disabled until device registration, inbox signaling, and direct Internet transfer are ready.
+  p2p_presence_unavailable: P2P is waiting for this device's direct Internet candidate to be published.
+  p2p_signaling_failed: Could not create a secure Internet transfer request. Check the network and try again.
+  selected_one_file: 1 file
+  selected_files_count: "%{count} files"
+  selected_one_folder: 1 folder
+  selected_folders_count: "%{count} folders"
+  selected_one_item: 1 item
+  selected_items_count: "%{count} items"
+  choose_device: Choose a device
+  text_message: Text message
+  send_one_folder: Send 1 folder
+  send_many_folders: Send %{count} folders
+  send_text: Send text
+  send_items: Send %{count} items
+  searching_devices: Searching for nearby devices…
+  no_devices: No nearby devices found
+  same_network: Make sure both devices are on the same network.
+  discovery_error: Could not find nearby devices.
+  discovery_retry_hint: Please try again when discovery is available.
+  device_disconnected: Device disconnected. Choose another device.
+files:
+  calculating_size: Calculating size…
+  unknown: unknown
+  unavailable: Unavailable
+  unavailable_count: "%{count} unavailable"
+  partial: partial
+  size_unavailable: Size unavailable
+  read_failed: Dosend could not read this item's details.
+picker:
+  select_folders: Select folders
+  add_folders: Add folders
+  select_media: Select photos and videos
+  add_media: Add media
+  select_files: Select files
+  add_files: Add files
+incoming:
+  no_live_sender: This preview has no live sender to accept.
+  declined: Incoming request declined.
+  title: Incoming transfer
+  request_description: "%{peer} wants to send you %{count} files."
+  accept: Accept
+  preview_request: Sample receive request · No network connection.
+  file_summary: "%{count} files · %{size} · %{platform}"
+  sample_filenames: Travel photos · video.mp4 · notes.pdf
+  total_size: Total size
+  save_to: Save to
+  save_location_preview: Downloads/Dosend · preview only
+  decline: Decline
+dialogs:
+  app_info_title: About Dosend
+  app_info_description: Application information
+  app_name: App name
+  version: Version
+  author: Author
+  gmail: Gmail
+  visit_website: Visit website
+  donate_website: Donate
+  qr_title: Connect with QR code
+  qr_description: Import this QR image in Dosend on another device.
+  qr_scanner_title: Connect to a device
+  qr_scanner_description: Choose the other device's QR image to add it.
+  qr_camera_hint: Allow camera access to scan the other device’s QR code.
+  qr_camera_desktop_hint: QR camera is not supported on desktop. Choose an image containing the QR code.
+  cancel_transfer_title: Cancel transfer?
+  cancel_transfer_description: This file will be removed from active transfers.
+  clear_history_title: Clear transfer history?
+  clear_history_description: Sent and received transfer records will be removed from this device.
+  clear_history_confirm: This action removes the saved history from this device.
+  preview_only: This only changes the current preview data.
+  connect_description: Enter the address shown on the other device.
+  device_name: Device name
+  device_name_description: The name shown on the local network.
+  qr_unavailable: A QR code will appear when pairing is available.
+  qr_scan_image: Choose a QR image
+  qr_choose_image: Choose image
+  qr_scan_camera: Scan
+  qr_connect: Connect
+  qr_camera_denied: Camera access has not been granted.
+  qr_camera_unavailable: The camera could not open on this device. You can choose a QR image instead.
+  qr_scan_busy: Opening image picker…
+  qr_image_required: Choose one image containing a Dosend QR code.
+  qr_image_unavailable: The selected image could not be read.
+  qr_image_too_large: The selected image is too large to scan.
+  qr_invalid_image: The selected file is not a supported image.
+  qr_not_found: No Dosend QR code was found in the image.
+  qr_ambiguous: The image contains more than one QR code.
+  qr_invalid_payload: The QR code is invalid or expired.
+  qr_unsupported_version: This QR code uses an unsupported version.
+  manual_preview_address: "Manual connection: dosend.local · Preview only"
+  address_placeholder: Local IP address
+  port_placeholder: Port (default 53318)
+  manual_connect_preview: Manual connection is not enabled in this preview.
+  rename_preview: Sample device names can only be viewed in this preview.
+  transfer_fallback: Transfer in progress
+text:
+  prompt: Write a note, link or message to send.
+  type_or_paste: Type or paste text here…
+  paste: Paste
+  utf8_payload: UTF-8 payload
+  character_count: "%{count} characters · %{bytes} UTF-8 bytes"
+discovery:
+  connecting: Checking the device…
+  manual_verified: "%{details} · unpaired"
+  invalid_ip: Enter a private or link-local IP address.
+  invalid_port: Enter a port from 1 to 65535.
+  timeout: The device did not respond in time.
+  identity_conflict: Device identity or certificate did not match.
+  busy: Too many devices are being checked. Try again shortly.
+  invalid_response: The device returned an invalid identity response.
+  unreachable: Could not reach a Dosend identity endpoint at that address.
+qr:
+  my_code: My QR Code
+  saved: QR code saved.
+  save_failed: Could not save the QR code.
+  import_hint: Choose an image containing a Dosend device QR code.
+  connected: Device added to Connected.
+  storage_failed: Could not save the device on this machine.

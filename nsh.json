@@ -1,0 +1,58 @@
+{
+  "android": {
+    "libraries": [
+      "android/libs/dosend-radio.jar"
+    ],
+    "permissions": [
+      "ACCESS_LOCAL_NETWORK",
+      "ACCESS_NETWORK_STATE",
+      "ACCESS_WIFI_STATE",
+      "CHANGE_WIFI_MULTICAST_STATE",
+      "CHANGE_WIFI_STATE",
+      "NEARBY_WIFI_DEVICES",
+      "ACCESS_FINE_LOCATION",
+      "BLUETOOTH",
+      "BLUETOOTH_ADMIN",
+      "BLUETOOTH_SCAN",
+      "BLUETOOTH_ADVERTISE",
+      "BLUETOOTH_CONNECT",
+      "INTERNET",
+      "POST_NOTIFICATIONS"
+    ],
+    "targetSdk": 37
+  },
+  "build": 4,
+  "capabilities": {
+    "application": true,
+    "clipboard": true,
+    "notifications": true,
+    "picker": true,
+    "share": true,
+    "windows": {
+      "kinds": ["normal"],
+      "max": 1
+    }
+  },
+  "icon": "assets/brand/dosend-icon.png",
+  "id": "com.dosend.app",
+  "name": "Dosend",
+  "root": "App",
+  "rust": ".",
+  "version": "0.1.0",
+  "window": {
+    "defaultPosition": {
+      "x": 0,
+      "y": 0
+    },
+    "defaultSize": {
+      "height": 800,
+      "width": 800
+    },
+    "restoreBounds": false
+  },
+  "windows": {
+    "identityName": "com.dosend.app",
+    "publisher": "CN=DuongOnix",
+    "publisherDisplayName": "DuongOnix"
+  }
+}
