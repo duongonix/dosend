@@ -7,6 +7,20 @@ on:
 permissions:
   contents: read
 jobs:
+  signing-readiness:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    env:
+      KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+    steps:
+      - name: Android signing secrets configured
+        if: env.KEYSTORE != '' && env.PASSWORD != '' && env.ALIAS != ''
+        run: echo 'Android signing configuration is present.'
+      - name: Android signing secrets missing
+        if: env.KEYSTORE == '' || env.PASSWORD == '' || env.ALIAS == ''
+        run: echo 'Configure ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD and ANDROID_KEY_ALIAS before release.'
   windows:
     runs-on: windows-2025
     timeout-minutes: 60
