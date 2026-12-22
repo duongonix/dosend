@@ -1,0 +1,64 @@
+name: Build linux desktop
+on:
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+      commit:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04, arch: x64, target: x86_64-unknown-linux-gnu }
+          - { os: ubuntu-24.04-arm, arch: arm64, target: aarch64-unknown-linux-gnu }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.commit }}
+      - uses: ./.github/actions/desktop-setup
+        with:
+          target: ${{ matrix.target }}
+      - name: Install Linux development and validation tools
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-4-dev libwebkitgtk-6.0-dev clang pkg-config desktop-file-utils rpm squashfs-tools
+      - name: Install pinned AppImage tool
+        shell: bash
+        run: bash scripts/release/linux/install-appimagetool.sh "${{ matrix.arch }}"
+      - name: Package and validate Linux
+        shell: bash
+        run: bash scripts/release/linux/package.sh "${{ matrix.arch }}"
+      - name: Stage verified packages
+        shell: bash
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          git diff --exit-code -- Cargo.lock
+          node scripts/release/stage.mjs linux "${{ matrix.arch }}" "$VERSION" ".nsh/out/linux" release-assets
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dosend-linux-${{ matrix.arch }}
+          path: release-assets/*
+          if-no-files-found: error
+          retention-days: 14
+      - name: Summarize build result
+        if: always()
+        shell: bash
+        env:
+          STATUS: ${{ job.status }}
+          ARCH: ${{ matrix.arch }}
+        run: |
+          printf '\n### linux %s\n\nBuild and packaging status: **%s**.\n' "$ARCH" "$STATUS" >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$STATUS" != success ]]; then
+            echo 'See the failed step logs for the cause. No release will be published.' >> "$GITHUB_STEP_SUMMARY"
+          fi

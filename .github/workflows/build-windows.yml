@@ -1,0 +1,72 @@
+name: Build windows desktop
+on:
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+      commit:
+        required: true
+        type: string
+    secrets:
+      WINDOWS_CERTIFICATE_BASE64:
+        required: false
+      WINDOWS_CERTIFICATE_PASSWORD:
+        required: false
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-2025, arch: x64, target: x86_64-pc-windows-msvc }
+          - { os: windows-11-arm, arch: arm64, target: aarch64-pc-windows-msvc }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.commit }}
+      - uses: ./.github/actions/desktop-setup
+        with:
+          target: ${{ matrix.target }}
+      - name: Install Inno Setup
+        shell: pwsh
+        run: ./scripts/release/windows/install-inno.ps1
+      - name: Build NSH Windows package
+        shell: pwsh
+        run: |
+          nsh package --target windows --out .nsh/out/windows
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Package and validate Windows
+        shell: pwsh
+        env:
+          WINDOWS_CERTIFICATE_BASE64: ${{ secrets.WINDOWS_CERTIFICATE_BASE64 }}
+          WINDOWS_CERTIFICATE_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+        run: ./scripts/release/windows/package.ps1 -Arch "${{ matrix.arch }}" -SkipBuild -InstallSmokeTest
+      - name: Stage verified packages
+        shell: bash
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          git diff --exit-code -- Cargo.lock
+          node scripts/release/stage.mjs windows "${{ matrix.arch }}" "$VERSION" ".nsh/out/windows" release-assets
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dosend-windows-${{ matrix.arch }}
+          path: release-assets/*
+          if-no-files-found: error
+          retention-days: 14
+      - name: Summarize build result
+        if: always()
+        shell: bash
+        env:
+          STATUS: ${{ job.status }}
+          ARCH: ${{ matrix.arch }}
+        run: |
+          printf '\n### windows %s\n\nBuild and packaging status: **%s**.\n' "$ARCH" "$STATUS" >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$STATUS" != success ]]; then
+            echo 'See the failed step logs for the cause. No release will be published.' >> "$GITHUB_STEP_SUMMARY"
+          fi

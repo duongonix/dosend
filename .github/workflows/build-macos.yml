@@ -1,0 +1,79 @@
+name: Build macos desktop
+on:
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+      commit:
+        required: true
+        type: string
+    secrets:
+      MACOS_CERTIFICATE_BASE64:
+        required: false
+      MACOS_CERTIFICATE_PASSWORD:
+        required: false
+      MACOS_SIGN_IDENTITY:
+        required: false
+      APPLE_ID:
+        required: false
+      APPLE_TEAM_ID:
+        required: false
+      APPLE_APP_PASSWORD:
+        required: false
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, arch: arm64, target: aarch64-apple-darwin }
+          - { os: macos-15-intel, arch: x64, target: x86_64-apple-darwin }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.commit }}
+      - uses: ./.github/actions/desktop-setup
+        with:
+          target: ${{ matrix.target }}
+      - name: Verify Xcode tools
+        shell: bash
+        run: xcode-select -p && xcrun --find clang
+      - name: Package and validate macOS
+        shell: bash
+        env:
+          MACOS_CERTIFICATE_BASE64: ${{ secrets.MACOS_CERTIFICATE_BASE64 }}
+          MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+          MACOS_SIGN_IDENTITY: ${{ secrets.MACOS_SIGN_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+        run: bash scripts/release/macos/package.sh "${{ matrix.arch }}"
+      - name: Stage verified packages
+        shell: bash
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          git diff --exit-code -- Cargo.lock
+          node scripts/release/stage.mjs macos "${{ matrix.arch }}" "$VERSION" ".nsh/out/macos" release-assets
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dosend-macos-${{ matrix.arch }}
+          path: release-assets/*
+          if-no-files-found: error
+          retention-days: 14
+      - name: Summarize build result
+        if: always()
+        shell: bash
+        env:
+          STATUS: ${{ job.status }}
+          ARCH: ${{ matrix.arch }}
+        run: |
+          printf '\n### macos %s\n\nBuild and packaging status: **%s**.\n' "$ARCH" "$STATUS" >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$STATUS" != success ]]; then
+            echo 'See the failed step logs for the cause. No release will be published.' >> "$GITHUB_STEP_SUMMARY"
+          fi
