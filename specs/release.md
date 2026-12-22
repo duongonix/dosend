@@ -43,9 +43,8 @@ NSH packages the app with these commands on the matching host
 nsh package --target windows --out .nsh/out/windows
 nsh package --target macos --arch arm64 --out .nsh/out/macos
 nsh package --target macos --arch x86_64 --out .nsh/out/macos
-nsh package --target linux --format deb --out .nsh/out/linux/deb
-nsh package --target linux --format rpm --out .nsh/out/linux/rpm
-nsh package --target linux --format appimage --out .nsh/out/linux/appimage
+nsh package --target linux --format appimage --out .nsh/out/linux/native
+bash scripts/release/linux/package.sh x64
 ~~~
 
 The packaging scripts add validation and platform-specific distribution
@@ -70,7 +69,9 @@ WebKitGTK 6.0 development packages. The NSH Linux runtime requires glibc
 2.39 or newer. AppImage still needs system GTK and WebKitGTK. DEB/RPM declare
 their package dependencies. The tarball includes the NSH resources and a
 runtime README. AppImageTool 1.9.1 and the 20251108 runtime are pinned and
-verified by SHA-256. The build checks package metadata, architecture,
+verified by SHA-256. NSH 0.7.2 rejects deb/rpm format flags on the CLI,
+so the Linux script builds DEB with dpkg-deb and RPM with rpmbuild.
+The build checks package metadata, architecture,
 desktop entries, archive integrity and shared libraries.
 
 The repository uses the Dosend icon at
@@ -126,7 +127,7 @@ unchecked. The workflow builds the tag's exact commit and uploads a
 For local script checks on Windows
 
 ~~~powershell
-node scripts/release/common/validate-version.mjs v0.1.0 --project
+node scripts/release/common/validate-version.mjs v0.1.1 --project
 node --test scripts/release/common/release.test.mjs
 ./scripts/release/windows/package.ps1 -Arch x64
 ~~~
@@ -143,8 +144,8 @@ with `RUNNER_TEMP` configured.
 3. Push an annotated tag. For the current version, the commands are
 
 ~~~bash
-git tag -a v0.1.0 -m "Dosend v0.1.0"
-git push origin v0.1.0
+git tag -a v0.1.1 -m "Dosend v0.1.1"
+git push origin v0.1.1
 ~~~
 
 A tag push authorizes the workflow to publish after every required package
