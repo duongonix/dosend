@@ -7,6 +7,7 @@ node_modules/
 dosend.json
 .env
 .env.*
+.secrets/
 *.jks
 *.keystore
 *.p12

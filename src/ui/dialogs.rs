@@ -64,6 +64,14 @@ fn dialog_panel(state: AppState, kind: DialogKind, action_owner: Owner) -> AnyEl
                 Box::new(move || state.dialog.set(None)),
                 true,
             ),
+            DialogKind::AppUpdate => (
+                t!("updates.title").to_string(),
+                t!("updates.description").to_string(),
+                super::updates::body(state),
+                t!("updates.update").to_string(),
+                Box::new(move || crate::services::updates::start(state)),
+                true,
+            ),
             DialogKind::Qr => (
                 t!("qr.my_code").to_string(),
                 t!("dialogs.qr_description").to_string(),
@@ -222,7 +230,12 @@ fn dialog_panel(state: AppState, kind: DialogKind, action_owner: Owner) -> AnyEl
                             Icon::Close,
                             t!("common.close_dialog").to_string(),
                             move || {
-                                if kind == DialogKind::PinVerification {
+                                if kind == DialogKind::AppUpdate && matches!(
+                                    state.update.get_untracked(),
+                                    crate::services::updates::UpdateState::Installing(_)
+                                ) {
+                                    return;
+                                } else if kind == DialogKind::PinVerification {
                                     state.cancel_sender_pin();
                                 } else if kind == DialogKind::QrScanner {
                                     qr::close_scanner(state);
@@ -233,7 +246,9 @@ fn dialog_panel(state: AppState, kind: DialogKind, action_owner: Owner) -> AnyEl
                         )),
                 )
                 .child(body)
-                .child(if kind == DialogKind::AppInfo {
+                .child(if kind == DialogKind::AppUpdate {
+                    super::updates::actions(state)
+                } else if kind == DialogKind::AppInfo {
                     app_info::actions()
                 } else if kind == DialogKind::QrScanner {
                     qr::scanner_actions(state)
@@ -415,7 +430,7 @@ fn demo_note(message: impl Into<String>) -> impl IntoElement {
         )
 }
 
-fn primary_button(
+pub(super) fn primary_button(
     label: impl Into<String>,
     enabled: bool,
     danger: bool,
@@ -461,7 +476,7 @@ fn primary_button(
         )
 }
 
-fn secondary_button(label: impl Into<String>, action: impl Fn() + 'static) -> impl IntoElement {
+pub(super) fn secondary_button(label: impl Into<String>, action: impl Fn() + 'static) -> impl IntoElement {
     let label = label.into();
     button()
         .flex_shrink_0()

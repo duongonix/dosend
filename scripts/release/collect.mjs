@@ -8,7 +8,7 @@ if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(version ?? "") ||
   throw new Error("Usage: collect.mjs <version> <commit> <input> <output>");
 const required = {
   "windows-x64": ["setup.exe", "portable.zip"], "windows-arm64": ["setup.exe", "portable.zip"],
-  "macos-x64": ["dmg", "zip"], "macos-arm64": ["dmg", "zip"],
+  "macos-x64": ["dmg", "zip", "update.tar.gz"], "macos-arm64": ["dmg", "zip", "update.tar.gz"],
   "linux-x64": ["deb", "rpm", "AppImage", "tar.gz"],
   "linux-arm64": ["deb", "rpm", "AppImage", "tar.gz"],
 };

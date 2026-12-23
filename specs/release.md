@@ -1,5 +1,9 @@
 # Desktop releases
 
+The publish job also creates signed update manifests and archives. Configure
+`DOSEND_UPDATE_SIGNING_KEY` before publishing as described in
+[Application updates](updates.md). Missing or mismatched keys stop publication.
+
 The desktop pipeline targets Windows, macOS and Linux only. It builds the
 tagged commit on native GitHub-hosted runners. Android, iOS, web and Cloudflare
 are outside this workflow. No release is published by a manual run unless

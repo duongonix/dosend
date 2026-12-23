@@ -67,6 +67,7 @@ if [[ -n "${APPLE_ID:-}" ]]; then
   notarization=notarized
 fi
 ditto -c -k --sequesterRsrc --keepParent "$app" "$out/Dosend.zip"
+tar -czf "$out/Dosend-update.tar.gz" -C "$out" Dosend.app
 temporary_dmg=$(mktemp -d)
 trap 'rm -rf "$temporary_dmg"; cleanup' EXIT
 ditto "$app" "$temporary_dmg/Dosend.app"

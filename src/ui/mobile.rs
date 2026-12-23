@@ -48,11 +48,13 @@ fn regular_mobile_layout(state: AppState) -> impl IntoElement {
                 .justify_between()
                 .px(px(16.0))
                 .child(brand(32.0))
-                .child(icon_button(
-                    Icon::Info,
-                    t!("dialogs.app_info_title").to_string(),
-                    move || state.dialog.set(Some(DialogKind::AppInfo)),
-                )),
+                .child(view().flex_row().items_center().gap_2()
+                    .child(super::updates::header_button(state))
+                    .child(icon_button(
+                        Icon::Info,
+                        t!("dialogs.app_info_title").to_string(),
+                        move || state.dialog.set(Some(DialogKind::AppInfo)),
+                    ))),
         )
         .child(
             scroll()

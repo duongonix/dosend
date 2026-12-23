@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 const [platform, arch, version, input, output] = process.argv.slice(2);
 const formats = {
   windows: [["Dosend-setup.exe", "setup.exe"], ["Dosend.zip", "portable.zip"]],
-  macos: [["Dosend.dmg", "dmg"], ["Dosend.zip", "zip"]],
+  macos: [["Dosend.dmg", "dmg"], ["Dosend.zip", "zip"], ["Dosend-update.tar.gz", "update.tar.gz"]],
   linux: [["Dosend.deb", "deb"], ["Dosend.rpm", "rpm"],
     ["Dosend.AppImage", "AppImage"], ["Dosend.tar.gz", "tar.gz"]],
 };
@@ -37,7 +37,7 @@ for (const [source, suffix] of formats[platform]) {
       fs.readSync(fd, trailer, 0, 4, size - 512);
       if (trailer.toString("ascii") !== "koly") throw new Error("Invalid DMG");
     } else {
-      const magic = signatures[suffix === "setup.exe" ? "exe" : suffix === "portable.zip" ? "zip" : suffix];
+      const magic = signatures[suffix === "setup.exe" ? "exe" : suffix === "portable.zip" ? "zip" : suffix === "update.tar.gz" ? "tar.gz" : suffix];
       if (!header.toString("hex").startsWith(magic)) throw new Error("Invalid " + suffix);
       if (suffix === "AppImage" && !header.subarray(8, 11).equals(Buffer.from([0x41, 0x49, 2])))
         throw new Error("Invalid AppImage type");

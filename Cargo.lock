@@ -2728,7 +2728,7 @@ dependencies = [
 
 [[package]]
 name = "nsh-app-dosend"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -2749,11 +2749,13 @@ dependencies = [
  "nsh-platform-linux",
  "nsh-platform-macos",
  "nsh-platform-windows",
+ "nsh-updater",
  "qrcode",
  "quinn",
  "rcgen 0.13.2",
  "reqwest",
  "ring",
+ "roxmltree 0.21.2",
  "rqrr",
  "rtc-ice",
  "rtc-shared",
@@ -2761,6 +2763,7 @@ dependencies = [
  "rustls",
  "same-file",
  "sansio",
+ "semver",
  "serde",
  "serde_json",
  "sha2",

@@ -49,6 +49,9 @@ pub fn desktop_layout(state: AppState) -> impl IntoElement {
                 && state.dialog.get_untracked().is_some()
                 && !state.picker_open.get_untracked()
             {
+                if matches!(state.update.get_untracked(), crate::services::updates::UpdateState::Installing(_)) {
+                    return;
+                }
                 if state.send_flow.get().is_some() {
                     super::send::close_flow(state);
                 } else if state.dialog.get_untracked()
@@ -75,7 +78,8 @@ pub fn desktop_layout(state: AppState) -> impl IntoElement {
                 .window_drag(cfg!(target_os = "windows"))
                 .child(brand(26.0))
                 .child(view().flex_1())
-                .child(if cfg!(target_os = "windows") {
+                .child(super::updates::header_button(state))
+                .child(
                     nsh_base::button()
                         .test_id("desktop-app-info")
                         .p(px(8.0))
@@ -85,11 +89,8 @@ pub fn desktop_layout(state: AppState) -> impl IntoElement {
                         .hover(|style| style.bg(theme::color(theme::SURFACE_HOVER)))
                         .accessibility_label(t!("dialogs.app_info_title").to_string())
                         .on_press(move || state.dialog.set(Some(crate::app::DialogKind::AppInfo)))
-                        .child(icon(Icon::Info, 17.0, theme::SECONDARY))
-                        .into_element()
-                } else {
-                    view().hidden().into_element()
-                }),
+                        .child(icon(Icon::Info, 17.0, theme::SECONDARY)),
+                ),
         )
         .child(
             view()

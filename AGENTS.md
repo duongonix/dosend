@@ -13,6 +13,17 @@ Follow the project architecture, security, Rust/Native Shell, documentation, and
 - Keep package outputs in one stable folder per target OS under `.nsh/out/` (`windows`, `android`, `macos`, `linux`, `ios`). Write each newer package into the same target folder so it replaces the previous version instead of creating versioned or diagnostic output folders. Remove stale files in that target folder only after verifying they are no longer needed.
 - Remove obsolete generated package folders after confirming their contents are no longer needed. Preserve NSH's working caches and generated platform files required by the toolchain.
 
+## Desktop release command
+
+- When the user says `release <version>`, treat it as authorization to prepare, commit, push, tag and publish that Dosend desktop release automatically.
+- Check Git status, the remote branch, existing tags and releases first. Preserve unrelated changes and never commit credentials, signing keys, local build outputs or private configuration.
+- Synchronize the requested SemVer in `Cargo.toml`, the Dosend entry in `Cargo.lock` and `nsh.json`. Validate the version and release scripts, then commit only relevant changes and push the branch.
+- Create and push an annotated `v<version>` tag for the validated commit. Never force-push or replace an existing tag or release. If the requested tag already points elsewhere, report the conflict.
+- Monitor the `Dosend desktop release` GitHub Actions run until completion. Diagnose failures, fix the pipeline and use a new version when an immutable tag prevents rebuilding the correction. Tell the user if a different version is required.
+- Verify the published release contains Windows, macOS and Linux x64/ARM64 packages, `SHA256SUMS.txt` and `release-manifest.json`. Return the release and Actions links, signing status and any limitations.
+- Verify `latest.json` and `latest.json.sig` plus the six signed-manifest update archives. Publishing requires the `DOSEND_UPDATE_SIGNING_KEY` Actions secret described in `specs/updates.md`.
+- The command authorizes the existing desktop release workflow on GitHub-hosted runners. Keep local runtime verification Windows-only and exclude mobile, web and Cloudflare deployment.
+
 ## Dialog footer buttons
 
 - On mobile and desktop, place every dialog footer button in one horizontal row aligned to the right. Size each button to its own content plus padding; do not use full-width, flex-grow, or fixed/shared widths for these buttons.

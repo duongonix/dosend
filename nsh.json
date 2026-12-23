@@ -21,7 +21,7 @@
     ],
     "targetSdk": 37
   },
-  "build": 4,
+  "build": 5,
   "capabilities": {
     "application": true,
     "clipboard": true,
@@ -38,7 +38,11 @@
   "name": "Dosend",
   "root": "App",
   "rust": ".",
-  "version": "0.1.1",
+  "updater": {
+    "github": "duongonix/dosend",
+    "publicKey": "bhPJUKvNKj2weZ3Qskdy7WmQnlEuOt3x5Juwk7thWiI="
+  },
+  "version": "0.1.2",
   "window": {
     "defaultPosition": {
       "x": 0,

@@ -8,4 +8,5 @@ pub mod requests;
 pub mod security;
 pub mod settings;
 pub mod transfer;
+pub mod updates;
 pub mod transport;

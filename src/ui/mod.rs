@@ -8,3 +8,4 @@ pub mod screens;
 pub mod send;
 pub mod theme;
 pub mod toasts;
+pub mod updates;

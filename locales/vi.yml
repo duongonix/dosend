@@ -38,7 +38,7 @@ request:
   to_device: "Gửi đến %{device}"
   receive_ready: Sẵn sàng nhận yêu cầu
   receive_hint: Giữ Dosend mở và hiển thị trên mạng. Yêu cầu đến sẽ tự xuất hiện ở mọi màn hình.
-  incoming_title: Yêu cầu gửi tệp đến
+  incoming_title: Sẵn sàng nhận tệp
   incoming_from: "%{device} · %{platform}"
   notification: "%{device} muốn gửi %{count} mục."
   summary: "%{count} mục · %{size}"
@@ -483,7 +483,7 @@ picker:
 incoming:
   no_live_sender: Bản xem trước này không có người gửi thật để chấp nhận.
   declined: Đã từ chối yêu cầu nhận tệp.
-  title: Tệp đến
+  title: Sẵn sàng nhận tệp
   request_description: "%{peer} muốn gửi %{count} tệp đến thiết bị này."
   accept: Chấp nhận
   preview_request: Yêu cầu nhận tệp mẫu · Chưa có kết nối mạng.
@@ -562,3 +562,15 @@ qr:
   import_hint: Chọn ảnh chứa mã QR thiết bị Dosend.
   connected: Đã thêm thiết bị vào tab Đã kết nối.
   storage_failed: Không thể lưu thiết bị trên máy này.
+updates:
+  title: Cập nhật ứng dụng
+  description: Đã có phiên bản Dosend mới.
+  version: Phiên bản
+  changes: Thông tin cập nhật
+  no_notes: Chưa có thông tin cập nhật.
+  update: Cập nhật
+  installing: Đang cập nhật…
+  open_release: Mở bản phát hành
+  manual: Thiết bị hoặc gói này chưa hỗ trợ cài tự động. Hãy mở bản phát hành để xem các gói cài đặt.
+  failed: Không thể cài bản cập nhật. Hãy kiểm tra kết nối và dung lượng trống rồi thử lại.
+  transfer_busy: Hãy hoàn tất lượt truyền hiện tại trước khi cập nhật.

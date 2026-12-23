@@ -1,7 +1,12 @@
 name: Dosend desktop release
 on:
   push:
+    branches: [main]
     tags: ['v*']
+    paths:
+      - 'nsh.json'
+      - 'scripts/release/check-update-key.mjs'
+      - '.github/workflows/release.yml'
   workflow_dispatch:
     inputs:
       tag:
@@ -19,7 +24,20 @@ concurrency:
   group: desktop-release-${{ inputs.tag || github.ref_name }}
   cancel-in-progress: false
 jobs:
+  signing-preflight:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Validate update signing configuration
+        env:
+          DOSEND_UPDATE_SIGNING_KEY: ${{ secrets.DOSEND_UPDATE_SIGNING_KEY }}
+        run: node scripts/release/check-update-key.mjs
   validate:
+    if: github.event_name == 'workflow_dispatch' || github.ref_type == 'tag'
     runs-on: ubuntu-24.04
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -115,9 +133,20 @@ jobs:
         with:
           name: desktop-release
           path: release-final
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install pinned NSH for signing update manifest
+        shell: bash
+        env:
+          NSH_VERSION: v0.7.2
+        run: |
+          curl -fsSL https://nsh.dev/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Publish verified packages
         env:
           GH_TOKEN: ${{ github.token }}
+          DOSEND_UPDATE_SIGNING_KEY: ${{ secrets.DOSEND_UPDATE_SIGNING_KEY }}
           TAG: ${{ needs.validate.outputs.tag }}
           COMMIT: ${{ needs.validate.outputs.commit }}
         shell: bash

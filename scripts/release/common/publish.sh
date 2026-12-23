@@ -8,11 +8,23 @@ if gh release view "$TAG" >/dev/null 2>&1; then
 fi
 (cd release-final && sha256sum --check SHA256SUMS.txt)
 notes=$(mktemp)
-trap 'rm -f "$notes"' EXIT
+keydir=$(mktemp -d)
+chmod 700 "$keydir"
+trap 'rm -f "$notes"; rm -rf "$keydir"' EXIT
 node scripts/release/common/release-notes.mjs release-final/release-manifest.json > "$notes"
+gh api "repos/{owner}/{repo}/releases/generate-notes" -f "tag_name=$TAG" --jq .body >> "$notes"
+: "${DOSEND_UPDATE_SIGNING_KEY:?Configure the DOSEND_UPDATE_SIGNING_KEY repository secret}"
+umask 077
+printf '%s' "$DOSEND_UPDATE_SIGNING_KEY" > "$keydir/update.secret"
+unset DOSEND_UPDATE_SIGNING_KEY
+node scripts/release/prepare-updates.mjs prepare "${TAG#v}" release-final
+archives=(release-final/Dosend-"${TAG#v}"-*.zip release-final/Dosend-"${TAG#v}"-*.tar.gz)
+nsh update-manifest --entry . --key "$keydir/update.secret" --notes "$notes" --out release-final "${archives[@]}"
+node scripts/release/prepare-updates.mjs verify "${TAG#v}" release-final
+(cd release-final && sha256sum Dosend-"${TAG#v}"-* latest.json latest.json.sig >> SHA256SUMS.txt)
 flags=()
 if [[ "$TAG" == *-* ]]; then flags+=(--prerelease); fi
 gh release create "$TAG" --draft --verify-tag --title "Dosend $TAG" \
-  --notes-file "$notes" --generate-notes "${flags[@]}"
+  --notes-file "$notes" "${flags[@]}"
 gh release upload "$TAG" release-final/*
 gh release edit "$TAG" --draft=false

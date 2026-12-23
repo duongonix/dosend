@@ -1,6 +1,6 @@
 [package]
 name = "nsh-app-dosend"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 publish = false
 
@@ -40,8 +40,13 @@ sansio = "1.0.1"
 tokio = { version = "1", features = ["rt-multi-thread", "net", "time", "sync", "macros", "io-util"] }
 tokio-tungstenite = { version = "0.28", default-features = false, features = ["connect", "rustls-tls-webpki-roots"] }
 futures-util = "0.3"
+semver = "1"
+roxmltree = "0.21"
 webrtc = { version = "0.21.4", default-features = false, features = ["runtime-tokio", "crypto-ring"] }
 async-trait = "0.1.92"
+
+[target.'cfg(any(target_os = "windows", target_os = "macos", target_os = "linux"))'.dependencies]
+nsh-updater = "=0.7.2"
 
 [target.'cfg(target_os = "linux")'.dependencies]
 nsh-platform-linux = { version = "0.7.2", default-features = false, features = ["shader", "editor", "emoji-picker", "highlight", "math", "plot", "rich-editor", "term", "websocket", "updater", "svg", "net", "sound"] }

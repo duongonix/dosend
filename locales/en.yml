@@ -38,7 +38,7 @@ request:
   to_device: "To %{device}"
   receive_ready: Ready for send requests
   receive_hint: Keep Dosend open and visible on the network. Incoming requests appear automatically on any screen.
-  incoming_title: Incoming send request
+  incoming_title: Ready to receive
   incoming_from: "%{device} · %{platform}"
   notification: "%{device} wants to send %{count} items."
   summary: "%{count} items · %{size}"
@@ -483,7 +483,7 @@ picker:
 incoming:
   no_live_sender: This preview has no live sender to accept.
   declined: Incoming request declined.
-  title: Incoming transfer
+  title: Ready to receive
   request_description: "%{peer} wants to send you %{count} files."
   accept: Accept
   preview_request: Sample receive request · No network connection.
@@ -562,3 +562,15 @@ qr:
   import_hint: Choose an image containing a Dosend device QR code.
   connected: Device added to Connected.
   storage_failed: Could not save the device on this machine.
+updates:
+  title: App update
+  description: A newer Dosend release is available.
+  version: Version
+  changes: Release notes
+  no_notes: No release notes were provided.
+  update: Update
+  installing: Updating…
+  open_release: Open release
+  manual: Automatic installation is unavailable here. Open the release to view available packages.
+  failed: The update could not be installed. Check your connection and available disk space, then try again.
+  transfer_busy: Finish the current transfer before updating.

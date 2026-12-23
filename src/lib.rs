@@ -35,6 +35,7 @@ pub fn App() -> impl IntoElement {
         nsh_core::element::set_color_scheme(nsh_core::platform::Appearance::Dark);
     }
     let state = app::AppState::new();
+    services::updates::install(state);
     if !state.p2p_cleanup_ready.get_untracked() {
         let cleanup_state = state;
         spawn(async move {
