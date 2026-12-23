@@ -230,10 +230,12 @@ fn dialog_panel(state: AppState, kind: DialogKind, action_owner: Owner) -> AnyEl
                             Icon::Close,
                             t!("common.close_dialog").to_string(),
                             move || {
-                                if kind == DialogKind::AppUpdate && matches!(
-                                    state.update.get_untracked(),
-                                    crate::services::updates::UpdateState::Installing(_)
-                                ) {
+                                if kind == DialogKind::AppUpdate
+                                    && matches!(
+                                        state.update.get_untracked(),
+                                        crate::services::updates::UpdateState::Installing(_)
+                                    )
+                                {
                                     return;
                                 } else if kind == DialogKind::PinVerification {
                                     state.cancel_sender_pin();
@@ -476,7 +478,10 @@ pub(super) fn primary_button(
         )
 }
 
-pub(super) fn secondary_button(label: impl Into<String>, action: impl Fn() + 'static) -> impl IntoElement {
+pub(super) fn secondary_button(
+    label: impl Into<String>,
+    action: impl Fn() + 'static,
+) -> impl IntoElement {
     let label = label.into();
     button()
         .flex_shrink_0()

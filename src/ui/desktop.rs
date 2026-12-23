@@ -49,7 +49,10 @@ pub fn desktop_layout(state: AppState) -> impl IntoElement {
                 && state.dialog.get_untracked().is_some()
                 && !state.picker_open.get_untracked()
             {
-                if matches!(state.update.get_untracked(), crate::services::updates::UpdateState::Installing(_)) {
+                if matches!(
+                    state.update.get_untracked(),
+                    crate::services::updates::UpdateState::Installing(_)
+                ) {
                     return;
                 }
                 if state.send_flow.get().is_some() {
